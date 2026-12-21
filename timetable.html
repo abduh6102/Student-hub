@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Hub Timetable - Weekly class schedule spanning Saturday to Friday organized by time slots." />
+  <title>Student Hub | Timetable</title>
+  <!-- External Stylesheet (Strict Separation of Style) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       Global Header & Navigation Bar
+       ==================================================================== -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Student Hub Home">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>Student Hub</span>
+      </a>
+
+      <nav id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">📊 Dashboard</a></li>
+          <li><a href="assignments.html">📝 Assignments</a></li>
+          <li><a href="timetable.html" class="active" aria-current="page">🗓️ Timetable</a></li>
+          <li><a href="exams.html">⏳ Exams</a></li>
+          <li><a href="timer.html">⏱️ Focus Timer</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="nav-user-box" class="nav-user-box hidden">
+          <span id="nav-user-badge" class="nav-user-badge"></span>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" title="Sign out of Student Hub">Logout</button>
+        </div>
+        <button type="button" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
+        <button type="button" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Main Content Container - Weekly Timetable Page
+       ==================================================================== -->
+  <main id="timetable-page" class="page-container">
+
+    <!-- Page Header -->
+    <section class="page-header" aria-labelledby="timetable-heading">
+      <div>
+        <h1 id="timetable-heading">Weekly Academic Timetable</h1>
+        <p>Full university schedule spanning <strong>Saturday to Friday</strong>, organized chronologically by time slots.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-open-lecture-modal" class="btn btn-primary">
+          ➕ Add Lecture / Lab
+        </button>
+      </div>
+    </section>
+
+    <!-- Day Filter Tabs (Saturday to Friday) -->
+    <section class="timetable-controls" aria-label="Filter schedule by day of week">
+      <div id="day-filter-tabs" class="day-filter-tabs" role="tablist">
+        <button type="button" class="day-tab active" data-day="all">Full Week (Sat &ndash; Fri)</button>
+        <button type="button" class="day-tab" data-day="Saturday">Saturday</button>
+        <button type="button" class="day-tab" data-day="Sunday">Sunday</button>
+        <button type="button" class="day-tab" data-day="Monday">Monday</button>
+        <button type="button" class="day-tab" data-day="Tuesday">Tuesday</button>
+        <button type="button" class="day-tab" data-day="Wednesday">Wednesday</button>
+        <button type="button" class="day-tab" data-day="Thursday">Thursday</button>
+        <button type="button" class="day-tab" data-day="Friday">Friday</button>
+      </div>
+    </section>
+
+    <!-- Weekly Timetable Grid -->
+    <section class="timetable-wrapper" aria-label="Weekly Class Timetable">
+      <table class="timetable-grid">
+        <thead>
+          <tr id="timetable-head-row">
+            <th>Time Slot</th>
+            <th>Saturday</th>
+            <th>Sunday</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+          </tr>
+        </thead>
+        <tbody id="timetable-body">
+          <!-- Populated dynamically by app.js -->
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       Add / Edit Lecture Modal
+       ==================================================================== -->
+  <div id="lecture-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lecture-modal-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="lecture-modal-title">Add Class / Lecture</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="lecture-modal" aria-label="Close modal">&times;</button>
+      </header>
+      <form id="lecture-form">
+        <input type="hidden" id="lecture-edit-id" />
+
+        <div class="form-group">
+          <label for="lecture-subject-input">Course / Subject Name *</label>
+          <input type="text" id="lecture-subject-input" placeholder="e.g., CS304 - Web Engineering" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lecture-day-input">Day of Week (Sat &ndash; Fri) *</label>
+            <select id="lecture-day-input" required>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="lecture-slot-input">Time Slot *</label>
+            <select id="lecture-slot-input" required>
+              <option value="08:00 - 09:30">08:00 - 09:30</option>
+              <option value="09:45 - 11:15">09:45 - 11:15</option>
+              <option value="11:30 - 13:00">11:30 - 13:00</option>
+              <option value="13:30 - 15:00">13:30 - 15:00</option>
+              <option value="15:15 - 16:45">15:15 - 16:45</option>
+              <option value="17:00 - 18:30">17:00 - 18:30</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lecture-room-input">Room / Hall *</label>
+            <input type="text" id="lecture-room-input" placeholder="e.g., Hall B-201" required />
+          </div>
+
+          <div class="form-group">
+            <label for="lecture-type-input">Session Type</label>
+            <select id="lecture-type-input">
+              <option value="lecture">Lecture</option>
+              <option value="lab">Lab Practical</option>
+              <option value="tutorial">Tutorial / Seminar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lecture-instructor-input">Instructor Name</label>
+          <input type="text" id="lecture-instructor-input" placeholder="e.g., Dr. Sarah Mitchell" />
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="lecture-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Lecture</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Global Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Student Hub &mdash; University Academic Organizer Prototype. Built with Semantic HTML5, CSS3 &amp; Vanilla JS.</p>
+  </footer>
+
+  <!-- External Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>

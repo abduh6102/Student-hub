@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Hub Focus Timer - Pomodoro study timer with Start, Pause, Reset, custom Focus/Break durations, and session counter." />
+  <title>Student Hub | Focus Timer</title>
+  <!-- External Stylesheet (Strict Separation of Style) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       Global Header & Navigation Bar
+       ==================================================================== -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Student Hub Home">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>Student Hub</span>
+      </a>
+
+      <nav id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">📊 Dashboard</a></li>
+          <li><a href="assignments.html">📝 Assignments</a></li>
+          <li><a href="timetable.html">🗓️ Timetable</a></li>
+          <li><a href="exams.html">⏳ Exams</a></li>
+          <li><a href="timer.html" class="active" aria-current="page">⏱️ Focus Timer</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="nav-user-box" class="nav-user-box hidden">
+          <span id="nav-user-badge" class="nav-user-badge"></span>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" title="Sign out of Student Hub">Logout</button>
+        </div>
+        <button type="button" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
+        <button type="button" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Main Content Container - Focus Timer Page
+       ==================================================================== -->
+  <main id="timer-page" class="page-container">
+
+    <!-- Page Header -->
+    <section class="page-header" aria-labelledby="timer-heading">
+      <div>
+        <h1 id="timer-heading">Pomodoro Focus Timer</h1>
+        <p>Boost academic productivity with structured study blocks, customizable breaks, and session tracking.</p>
+      </div>
+    </section>
+
+    <!-- Two-Column Timer & Settings Layout -->
+    <div class="timer-layout">
+
+      <!-- Left Column: Interactive Study Session Timer -->
+      <section id="focus-timer-card" aria-label="Study Session Timer">
+
+        <!-- Mode Selector Pills -->
+        <div class="timer-mode-pills" role="tablist" aria-label="Timer Modes">
+          <button type="button" class="mode-pill active" data-mode="focus">🎯 Focus Session</button>
+          <button type="button" class="mode-pill" data-mode="shortBreak">☕ Short Break</button>
+          <button type="button" class="mode-pill" data-mode="longBreak">🌿 Long Break</button>
+        </div>
+
+        <!-- Circular SVG Progress Ring & Digital Readout -->
+        <div class="timer-ring-container">
+          <svg class="timer-svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="timer-circle-bg" cx="120" cy="120" r="110"></circle>
+            <circle id="timer-ring-progress" class="timer-circle-progress" cx="120" cy="120" r="110"></circle>
+          </svg>
+          <div class="timer-display-wrap">
+            <div id="timer-display" aria-live="polite">25:00</div>
+            <span id="timer-status-text">Ready to Focus</span>
+          </div>
+        </div>
+
+        <!-- Start, Pause, and Reset Controls -->
+        <div class="timer-controls" role="group" aria-label="Timer Controls">
+          <button type="button" id="btn-timer-start" class="btn btn-primary">▶ Start</button>
+          <button type="button" id="btn-timer-pause" class="btn btn-secondary">⏸ Pause</button>
+          <button type="button" id="btn-timer-reset" class="btn btn-danger">↺ Reset</button>
+        </div>
+
+        <!-- Session Counter Badge -->
+        <div class="session-counter-box">
+          <span>🏆 Completed Study Blocks: <strong id="session-counter-value">0</strong></span>
+          <span>&bull;</span>
+          <span>Total Focus: <strong id="total-focused-minutes">0</strong> mins</span>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Customizable Focus & Break Settings -->
+      <aside class="panel-card" aria-labelledby="timer-settings-heading">
+        <header class="panel-header">
+          <h2 id="timer-settings-heading">⚙️ Customize Timer Settings</h2>
+        </header>
+
+        <form id="timer-settings-form">
+          <div class="form-group">
+            <label for="setting-focus-mins">Focus Session Duration (Minutes)</label>
+            <input type="number" id="setting-focus-mins" min="1" max="180" value="25" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="setting-short-break">Short Break (Minutes)</label>
+              <input type="number" id="setting-short-break" min="1" max="60" value="5" required />
+            </div>
+            <div class="form-group">
+              <label for="setting-long-break">Long Break (Minutes)</label>
+              <input type="number" id="setting-long-break" min="1" max="90" value="15" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">💾 Save &amp; Apply Durations</button>
+        </form>
+
+        <hr class="border-divider" aria-hidden="true" />
+
+        <div>
+          <h3>Session Counter Management</h3>
+          <p>When a focus block reaches <code>00:00</code>, an audio chime and browser alert notify you and increment your completed session count.</p>
+          <div class="header-actions mt-sm">
+            <button type="button" id="btn-reset-sessions" class="btn btn-secondary btn-sm">
+              🗑️ Reset Completed Session Counter
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- ====================================================================
+       Global Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Student Hub &mdash; University Academic Organizer Prototype. Built with Semantic HTML5, CSS3 &amp; Vanilla JS.</p>
+  </footer>
+
+  <!-- External Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>

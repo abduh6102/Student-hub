@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Hub Exams Tracker - Add, edit, and delete exams with live dynamic countdown timers and sorted views." />
+  <title>Student Hub | Exams</title>
+  <!-- External Stylesheet (Strict Separation of Style) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       Global Header & Navigation Bar
+       ==================================================================== -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Student Hub Home">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>Student Hub</span>
+      </a>
+
+      <nav id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">📊 Dashboard</a></li>
+          <li><a href="assignments.html">📝 Assignments</a></li>
+          <li><a href="timetable.html">🗓️ Timetable</a></li>
+          <li><a href="exams.html" class="active" aria-current="page">⏳ Exams</a></li>
+          <li><a href="timer.html">⏱️ Focus Timer</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="nav-user-box" class="nav-user-box hidden">
+          <span id="nav-user-badge" class="nav-user-badge"></span>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" title="Sign out of Student Hub">Logout</button>
+        </div>
+        <button type="button" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
+        <button type="button" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Main Content Container - Exams Tracker Page
+       ==================================================================== -->
+  <main id="exams-page" class="page-container">
+
+    <!-- Page Header & Sort Controls -->
+    <section class="page-header" aria-labelledby="exams-heading">
+      <div>
+        <h1 id="exams-heading">Exams Tracker &amp; Live Countdowns</h1>
+        <p>Monitor upcoming midterms, quizzes, and finals with real-time countdown timers.</p>
+      </div>
+
+      <div class="header-actions">
+        <label for="exams-sort-select" class="hidden">Sort Exams</label>
+        <select id="exams-sort-select" aria-label="Sort Upcoming Exams">
+          <option value="nearest">Sort: Soonest Exam First</option>
+          <option value="furthest">Sort: Latest Exam First</option>
+          <option value="subject">Sort: Alphabetical (A &ndash; Z)</option>
+        </select>
+
+        <button type="button" id="btn-open-exam-modal" class="btn btn-primary">
+          ➕ Add Exam
+        </button>
+      </div>
+    </section>
+
+    <!-- Sorted Upcoming Exams Grid -->
+    <section aria-label="Upcoming Exams List">
+      <div id="exams-grid-container" class="exams-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       Add / Edit Exam Modal
+       ==================================================================== -->
+  <div id="exam-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exam-modal-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="exam-modal-title">Add Upcoming Exam</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="exam-modal" aria-label="Close modal">&times;</button>
+      </header>
+      <form id="exam-form">
+        <input type="hidden" id="exam-edit-id" />
+
+        <div class="form-group">
+          <label for="exam-subject-input">Course &amp; Exam Title *</label>
+          <input type="text" id="exam-subject-input" placeholder="e.g., CS304 - Web Engineering Final" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="exam-date-input">Exam Date *</label>
+            <input type="date" id="exam-date-input" required />
+          </div>
+          <div class="form-group">
+            <label for="exam-time-input">Exam Time *</label>
+            <input type="time" id="exam-time-input" value="09:00" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="exam-location-input">Examination Hall / Room *</label>
+          <input type="text" id="exam-location-input" placeholder="e.g., Main Auditorium A" required />
+        </div>
+
+        <div class="form-group">
+          <label for="exam-syllabus-input">Syllabus / Key Topics Covered</label>
+          <textarea id="exam-syllabus-input" rows="3" placeholder="e.g., Chapters 1-5, Lecture Slides, Lab Exercises..."></textarea>
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="exam-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Exam</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Global Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Student Hub &mdash; University Academic Organizer Prototype. Built with Semantic HTML5, CSS3 &amp; Vanilla JS.</p>
+  </footer>
+
+  <!-- External Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>

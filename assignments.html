@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Hub Assignments Manager - Add, edit, delete, complete, search, and filter tasks with overdue task highlights." />
+  <title>Student Hub | Assignments</title>
+  <!-- External Stylesheet (Strict Separation of Style) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       Global Header & Navigation Bar
+       ==================================================================== -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Student Hub Home">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>Student Hub</span>
+      </a>
+
+      <nav id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">📊 Dashboard</a></li>
+          <li><a href="assignments.html" class="active" aria-current="page">📝 Assignments</a></li>
+          <li><a href="timetable.html">🗓️ Timetable</a></li>
+          <li><a href="exams.html">⏳ Exams</a></li>
+          <li><a href="timer.html">⏱️ Focus Timer</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="nav-user-box" class="nav-user-box hidden">
+          <span id="nav-user-badge" class="nav-user-badge"></span>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" title="Sign out of Student Hub">Logout</button>
+        </div>
+        <button type="button" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
+        <button type="button" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Main Content Container - Assignments Page
+       ==================================================================== -->
+  <main id="assignments-page" class="page-container">
+
+    <!-- Page Header -->
+    <section class="page-header" aria-labelledby="assignments-heading">
+      <div>
+        <h1 id="assignments-heading">Assignments &amp; Task Manager</h1>
+        <p>Organize coursework deadlines, filter by priority or status, and stay on top of overdue assignments.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-open-task-modal" class="btn btn-primary">
+          ➕ Add Assignment
+        </button>
+      </div>
+    </section>
+
+    <!-- Specific View / Highlight Banner for Overdue Tasks -->
+    <section id="overdue-alert-section" aria-live="polite">
+      <div class="overdue-header">
+        <div>
+          ⚠️ You have <span id="overdue-banner-count">0</span> overdue assignment(s) requiring immediate attention!
+        </div>
+        <button type="button" id="btn-filter-overdue" class="btn btn-danger btn-sm">
+          Toggle Overdue Only View
+        </button>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls Bar -->
+    <section class="filter-bar" aria-label="Search and filter assignments">
+      <div>
+        <label for="task-search-input" class="hidden">Search Assignments</label>
+        <input type="search" id="task-search-input" placeholder="🔍 Search by title, course, or notes..." />
+      </div>
+
+      <div>
+        <label for="task-status-filter" class="hidden">Filter by Status</label>
+        <select id="task-status-filter" aria-label="Filter by Status">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending Only</option>
+          <option value="completed">Completed Only</option>
+          <option value="overdue">⚠️ Overdue Only</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="task-priority-filter" class="hidden">Filter by Priority</label>
+        <select id="task-priority-filter" aria-label="Filter by Priority">
+          <option value="all">All Priorities</option>
+          <option value="high">High Priority</option>
+          <option value="medium">Medium Priority</option>
+          <option value="low">Low Priority</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="task-sort-select" class="hidden">Sort Assignments</label>
+        <select id="task-sort-select" aria-label="Sort Assignments">
+          <option value="dueDate">Sort by Due Date</option>
+          <option value="priority">Sort by Priority</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Assignments List Container -->
+    <section class="panel-card" aria-label="Assignments List">
+      <div id="assignments-list" class="item-list">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       Add / Edit Assignment Modal
+       ==================================================================== -->
+  <div id="assignment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="assignment-modal-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="assignment-modal-title">Add New Assignment</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="assignment-modal" aria-label="Close modal">&times;</button>
+      </header>
+      <form id="assignment-form">
+        <input type="hidden" id="task-edit-id" />
+
+        <div class="form-group">
+          <label for="task-title-input">Assignment Title *</label>
+          <input type="text" id="task-title-input" placeholder="e.g., Implement Binary Search Tree" required />
+        </div>
+
+        <div class="form-group">
+          <label for="task-course-input">Course Code &amp; Name *</label>
+          <input type="text" id="task-course-input" placeholder="e.g., CS202 - Algorithms" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-due-input">Due Date *</label>
+            <input type="date" id="task-due-input" required />
+          </div>
+          <div class="form-group">
+            <label for="task-priority-input">Priority Level *</label>
+            <select id="task-priority-input">
+              <option value="high">High Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="task-notes-input">Notes / Instructions</label>
+          <textarea id="task-notes-input" rows="3" placeholder="Optional submission details or rubric notes..."></textarea>
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="assignment-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Assignment</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Global Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Student Hub &mdash; University Academic Organizer Prototype. Built with Semantic HTML5, CSS3 &amp; Vanilla JS.</p>
+  </footer>
+
+  <!-- External Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>

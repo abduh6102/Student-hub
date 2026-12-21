@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Hub Dashboard - Overview of academic progress, today's tasks, upcoming exams, and quick actions." />
+  <title>Student Hub | Dashboard</title>
+  <!-- External Stylesheet (Strict Separation of Style) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       Global Header & Navigation Bar (Links all 5 pages seamlessly)
+       ==================================================================== -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Student Hub Home">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>Student Hub</span>
+      </a>
+
+      <nav id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html" class="active" aria-current="page">📊 Dashboard</a></li>
+          <li><a href="assignments.html">📝 Assignments</a></li>
+          <li><a href="timetable.html">🗓️ Timetable</a></li>
+          <li><a href="exams.html">⏳ Exams</a></li>
+          <li><a href="timer.html">⏱️ Focus Timer</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="nav-user-box" class="nav-user-box hidden">
+          <span id="nav-user-badge" class="nav-user-badge"></span>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" title="Sign out of Student Hub">Logout</button>
+        </div>
+        <button type="button" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
+        <button type="button" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Main Content Container - Dashboard Page
+       ==================================================================== -->
+  <main id="dashboard-page" class="page-container">
+
+    <!-- Page Header & Quick Actions -->
+    <section class="page-header" aria-labelledby="dashboard-heading">
+      <div>
+        <h1 id="dashboard-heading">Academic Dashboard</h1>
+        <p>Track your daily coursework, monitor exam countdowns, and stay ahead of deadlines.</p>
+      </div>
+
+      <!-- Quick Actions Requirement: Immediately add a new task or exam -->
+      <div class="header-actions" role="group" aria-label="Quick Actions">
+        <button type="button" id="btn-quick-add-task" class="btn btn-primary">
+          ➕ Quick Add Task
+        </button>
+        <button type="button" id="btn-quick-add-exam" class="btn btn-secondary">
+          📅 Quick Add Exam
+        </button>
+      </div>
+    </section>
+
+    <!-- Academic Overview & Statistics Grid -->
+    <section aria-label="Academic Progress Statistics" class="stats-grid">
+      <!-- Stat Card 1: Completion Rate -->
+      <article class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Completion Rate</span>
+          <div id="stat-completion-rate" class="stat-value">0%</div>
+          <span id="stat-completed-sub" class="stat-subtext">0 of 0 tasks completed</span>
+          <div class="progress-wrapper" aria-hidden="true">
+            <div class="progress-bar-track">
+              <div id="stat-progress-fill" class="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="stat-icon indigo" aria-hidden="true">📈</div>
+      </article>
+
+      <!-- Stat Card 2: Pending & Overdue Tasks -->
+      <article class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Pending Tasks</span>
+          <div id="stat-pending-count" class="stat-value">0</div>
+          <span id="stat-overdue-sub" class="stat-subtext">All caught up!</span>
+        </div>
+        <div class="stat-icon amber" aria-hidden="true">📌</div>
+      </article>
+
+      <!-- Stat Card 3: Upcoming Exams Count -->
+      <article class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Upcoming Exams</span>
+          <div id="stat-upcoming-exams" class="stat-value">0</div>
+          <span class="stat-subtext">Active countdowns running</span>
+        </div>
+        <div class="stat-icon rose" aria-hidden="true">⏳</div>
+      </article>
+
+      <!-- Stat Card 4: Study Sessions Completed -->
+      <article class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Focus Sessions</span>
+          <div id="stat-focus-sessions" class="stat-value">0</div>
+          <span id="stat-focus-minutes" class="stat-subtext">0 mins logged</span>
+        </div>
+        <div class="stat-icon emerald" aria-hidden="true">⏱️</div>
+      </article>
+    </section>
+
+    <!-- Two-Column Dashboard Panels: Today's Tasks & Upcoming Exams -->
+    <div class="dashboard-grid">
+
+      <!-- Left Column: Today's Tasks (& Priority Overdue Items) -->
+      <section class="panel-card" aria-labelledby="todays-tasks-heading">
+        <header class="panel-header">
+          <h2 id="todays-tasks-heading">✅ Today's &amp; Priority Tasks</h2>
+          <a href="assignments.html" class="btn btn-secondary btn-sm">View All Tasks &rarr;</a>
+        </header>
+        <div id="dashboard-today-tasks" class="item-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- Right Column: Upcoming Exams with Visual Countdown -->
+      <section class="panel-card" aria-labelledby="upcoming-exams-heading">
+        <header class="panel-header">
+          <h2 id="upcoming-exams-heading">🎯 Upcoming Exams Countdown</h2>
+          <a href="exams.html" class="btn btn-secondary btn-sm">Manage Exams &rarr;</a>
+        </header>
+        <div id="dashboard-upcoming-exams" class="item-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       Quick Action Modal 1: Quick Add Task
+       ==================================================================== -->
+  <div id="quick-task-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quick-task-modal-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="quick-task-modal-title">Quick Add Task</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="quick-task-modal" aria-label="Close modal">&times;</button>
+      </header>
+      <form id="quick-task-form">
+        <div class="form-group">
+          <label for="quick-task-title">Task Title *</label>
+          <input type="text" id="quick-task-title" placeholder="e.g., Complete Lab 5 Report" required />
+        </div>
+        <div class="form-group">
+          <label for="quick-task-course">Course / Subject</label>
+          <input type="text" id="quick-task-course" placeholder="e.g., CS304 - Web Engineering" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quick-task-due">Due Date *</label>
+            <input type="date" id="quick-task-due" required />
+          </div>
+          <div class="form-group">
+            <label for="quick-task-priority">Priority</label>
+            <select id="quick-task-priority">
+              <option value="high">High Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="quick-task-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Quick Action Modal 2: Quick Add Exam
+       ==================================================================== -->
+  <div id="quick-exam-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quick-exam-modal-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="quick-exam-modal-title">Quick Add Exam</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="quick-exam-modal" aria-label="Close modal">&times;</button>
+      </header>
+      <form id="quick-exam-form">
+        <div class="form-group">
+          <label for="quick-exam-subject">Exam Subject / Title *</label>
+          <input type="text" id="quick-exam-subject" placeholder="e.g., CS210 Database Midterm" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quick-exam-date">Exam Date *</label>
+            <input type="date" id="quick-exam-date" required />
+          </div>
+          <div class="form-group">
+            <label for="quick-exam-time">Start Time *</label>
+            <input type="time" id="quick-exam-time" value="09:00" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="quick-exam-location">Room / Hall Location</label>
+          <input type="text" id="quick-exam-location" placeholder="e.g., Auditorium B" />
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="quick-exam-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Exam</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Global Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Student Hub &mdash; University Academic Organizer Prototype. Built with Semantic HTML5, CSS3 &amp; Vanilla JS.</p>
+  </footer>
+
+  <!-- External Application Script (Strict Separation of Logic) -->
+  <script src="app.js"></script>
+</body>
+</html>

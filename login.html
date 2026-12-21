@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Hub Login - Sign in or create a student account to access your personalized academic workspace." />
+  <title>Student Hub | Sign In</title>
+  <!-- External Stylesheet (Strict Separation of Style) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       Global Header (Brand & Theme Toggle)
+       ==================================================================== -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="login.html" class="brand-logo" aria-label="Student Hub Sign In">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>Student Hub</span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Main Content Container - Multi-User Authentication Page
+       ==================================================================== -->
+  <main id="login-page" class="page-container auth-page-container">
+    <section class="auth-card" aria-labelledby="auth-heading">
+
+      <!-- Card Header -->
+      <header class="auth-header">
+        <div class="auth-logo-badge" aria-hidden="true">🎓</div>
+        <h1 id="auth-heading">Welcome to Student Hub</h1>
+        <p>Sign in with your student account or create a new profile to save your tasks, timetable, exams, and focus sessions.</p>
+      </header>
+
+      <!-- Mode Switch Tabs: Sign In / Create Account -->
+      <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+        <button type="button" class="auth-tab active" id="tab-login" data-auth-tab="login" role="tab" aria-selected="true">
+          Sign In
+        </button>
+        <button type="button" class="auth-tab" id="tab-register" data-auth-tab="register" role="tab" aria-selected="false">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Error / Success Alert Banner -->
+      <div id="auth-alert" class="auth-alert hidden" role="alert" aria-live="polite"></div>
+
+      <!-- Form 1: Sign In -->
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Username or Email</label>
+          <input type="text" id="login-username" placeholder="e.g., alice or alice@university.edu" autocomplete="username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="btn btn-primary auth-submit-btn">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Form 2: Create New Student Account -->
+      <form id="register-form" class="hidden">
+        <div class="form-group">
+          <label for="register-fullname">Full Name *</label>
+          <input type="text" id="register-fullname" placeholder="e.g., Sara Ahmed" autocomplete="name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="register-username">Username *</label>
+          <input type="text" id="register-username" placeholder="e.g., sara_cs" minlength="3" autocomplete="username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">University Email *</label>
+          <input type="email" id="register-email" placeholder="e.g., sara@university.edu" autocomplete="email" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="register-password">Password *</label>
+            <input type="password" id="register-password" placeholder="Min. 6 characters" minlength="6" autocomplete="new-password" required />
+          </div>
+          <div class="form-group">
+            <label for="register-confirm-password">Confirm Password *</label>
+            <input type="password" id="register-confirm-password" placeholder="Repeat password" minlength="6" autocomplete="new-password" required />
+          </div>
+        </div>
+
+        <button type="submit" id="btn-register-submit" class="btn btn-primary auth-submit-btn">
+          Create Student Account
+        </button>
+      </form>
+
+      <!-- Pre-Seeded Demo Accounts Box for Quick Multi-User Testing -->
+      <aside class="demo-accounts-box" aria-label="Demo Student Accounts">
+        <p class="demo-accounts-title">Demo Accounts (Password: <code>password123</code>)</p>
+        <p class="demo-accounts-desc">Click a student below to auto-fill credentials and test separate user workspaces:</p>
+        <div class="demo-account-btns">
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-user="alice" data-demo-pass="password123">
+            👤 Alice (@alice)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-user="omar" data-demo-pass="password123">
+            👤 Omar (@omar)
+          </button>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Global Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Student Hub &mdash; Multi-User Academic Organizer powered by Python FastAPI &amp; SQLite.</p>
+  </footer>
+
+  <!-- External Application Script (Strict Separation of Logic) -->
+  <script src="app.js"></script>
+</body>
+</html>
