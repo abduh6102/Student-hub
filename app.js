@@ -84,161 +84,18 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Default Seed Data (Ensures Rich Initial Experience)
+     2. Default Initial State (Clean Empty Workspace for New Accounts)
      ------------------------------------------------------------------------ */
   function getInitialTasks() {
-    return [
-      {
-        id: 'task_1',
-        title: 'Submit Web Architecture Prototype (Student Hub)',
-        course: 'CS304 - Web Engineering',
-        dueDate: getRelativeDateString(0), // Due Today
-        priority: 'high',
-        completed: false,
-        notes: 'Ensure 5 interconnected HTML pages, style.css, and app.js.'
-      },
-      {
-        id: 'task_2',
-        title: 'Review Relational Algebra & SQL Joins Worksheet',
-        course: 'CS210 - Database Systems',
-        dueDate: getRelativeDateString(0), // Due Today
-        priority: 'medium',
-        completed: false,
-        notes: 'Complete practice queries 1 through 12.'
-      },
-      {
-        id: 'task_3',
-        title: 'Lab 4 Report: Operating System Process Scheduling',
-        course: 'CS301 - Operating Systems',
-        dueDate: getRelativeDateString(-2), // Overdue
-        priority: 'high',
-        completed: false,
-        notes: 'Compare Round Robin and Shortest Job First metrics.'
-      },
-      {
-        id: 'task_4',
-        title: 'Read Chapter 6: Dynamic Programming & Memoization',
-        course: 'CS202 - Design & Analysis of Algorithms',
-        dueDate: getRelativeDateString(3),
-        priority: 'medium',
-        completed: false,
-        notes: 'Prepare notes for next week tutorial.'
-      },
-      {
-        id: 'task_5',
-        title: 'Set up Git Repository & Project Directory Structure',
-        course: 'CS304 - Web Engineering',
-        dueDate: getRelativeDateString(-4),
-        priority: 'low',
-        completed: true,
-        notes: 'Completed initial setup.'
-      }
-    ];
+    return [];
   }
 
   function getInitialLectures() {
-    return [
-      {
-        id: 'lec_1',
-        subject: 'CS304 - Web Engineering',
-        day: 'Saturday',
-        timeSlot: '09:45 - 11:15',
-        room: 'Hall B-201',
-        instructor: 'Dr. Sarah Mitchell',
-        type: 'lecture'
-      },
-      {
-        id: 'lec_2',
-        subject: 'CS304 - Web Lab',
-        day: 'Saturday',
-        timeSlot: '11:30 - 13:00',
-        room: 'Lab C-105',
-        instructor: 'Eng. Omar Hassan',
-        type: 'lab'
-      },
-      {
-        id: 'lec_3',
-        subject: 'CS210 - Database Systems',
-        day: 'Sunday',
-        timeSlot: '08:00 - 09:30',
-        room: 'Hall A-102',
-        instructor: 'Prof. David Chen',
-        type: 'lecture'
-      },
-      {
-        id: 'lec_4',
-        subject: 'CS202 - Algorithms',
-        day: 'Monday',
-        timeSlot: '09:45 - 11:15',
-        room: 'Hall A-305',
-        instructor: 'Dr. Elena Rostova',
-        type: 'lecture'
-      },
-      {
-        id: 'lec_5',
-        subject: 'CS301 - Operating Systems',
-        day: 'Tuesday',
-        timeSlot: '11:30 - 13:00',
-        room: 'Hall B-110',
-        instructor: 'Dr. Tariq Mansour',
-        type: 'lecture'
-      },
-      {
-        id: 'lec_6',
-        subject: 'CS202 - Algorithms Tutorial',
-        day: 'Wednesday',
-        timeSlot: '13:30 - 15:00',
-        room: 'Room D-204',
-        instructor: 'TA Nadia Karim',
-        type: 'tutorial'
-      },
-      {
-        id: 'lec_7',
-        subject: 'CS210 - Database Lab',
-        day: 'Thursday',
-        timeSlot: '09:45 - 11:15',
-        room: 'Lab C-102',
-        instructor: 'Eng. Yusuf Saleh',
-        type: 'lab'
-      }
-    ];
+    return [];
   }
 
   function getInitialExams() {
-    return [
-      {
-        id: 'exam_1',
-        subject: 'CS304 - Web Engineering Midterm',
-        date: getRelativeDateString(2),
-        time: '10:00',
-        location: 'Main Auditorium A',
-        syllabus: 'HTML5 Semantics, CSS Grid/Flexbox, DOM Manipulation'
-      },
-      {
-        id: 'exam_2',
-        subject: 'CS210 - Database Systems Quiz 2',
-        date: getRelativeDateString(5),
-        time: '12:30',
-        location: 'Hall B-204',
-        syllabus: 'ER Modeling, Normalization (1NF-BCNF), SQL Joins'
-      },
-      {
-        id: 'exam_3',
-        subject: 'CS202 - Algorithms Final Assessment',
-        date: getRelativeDateString(14),
-        time: '09:00',
-        location: 'Examination Hall 3',
-        syllabus: 'Divide & Conquer, Greedy Algorithms, Dynamic Programming, Graphs'
-      },
-      {
-        id: 'exam_4',
-        subject: 'CS301 - Operating Systems Practical Exam',
-        date: getRelativeDateString(9),
-        time: '14:00',
-        location: 'Computer Lab C-101',
-        syllabus: 'Process Synchronization, Deadlocks, Memory Paging'
-      }
-    ];
+    return [];
   }
 
   function getInitialTimerSettings() {
@@ -246,8 +103,8 @@
       focusMinutes: 25,
       shortBreakMinutes: 5,
       longBreakMinutes: 15,
-      completedSessions: 3,
-      totalFocusedMinutes: 75
+      completedSessions: 0,
+      totalFocusedMinutes: 0
     };
   }
 
@@ -303,6 +160,18 @@
     lectures = loadData(STORAGE_KEYS.LECTURES, getInitialLectures);
     exams = loadData(STORAGE_KEYS.EXAMS, getInitialExams);
     timerSettings = loadData(STORAGE_KEYS.TIMER, getInitialTimerSettings);
+  }
+
+  function resetLocalUserData(username) {
+    if (!username) return;
+    try {
+      localStorage.removeItem(`${STORAGE_KEYS.TASKS}_${username}`);
+      localStorage.removeItem(`${STORAGE_KEYS.LECTURES}_${username}`);
+      localStorage.removeItem(`${STORAGE_KEYS.EXAMS}_${username}`);
+      localStorage.removeItem(`${STORAGE_KEYS.TIMER}_${username}`);
+    } catch (err) {
+      // Ignore storage errors on reset
+    }
   }
 
   function saveAllLocalUserData() {
@@ -857,9 +726,13 @@
       });
 
       if (filtered.length === 0) {
+        const emptyMsg =
+          tasks.length === 0
+            ? 'No assignments added yet. Click <strong>+ Add Assignment</strong> to schedule your first task.'
+            : 'No assignments match your current filter criteria.';
         tasksListEl.innerHTML = `
           <div class="empty-state">
-            <p>No assignments match your current filter criteria.</p>
+            <p>${emptyMsg}</p>
           </div>
         `;
         return;
@@ -1786,6 +1659,7 @@
             return;
           }
 
+          resetLocalUserData(data.user.username);
           saveAuthSession(data.token, data.user);
           showAuthAlert(`Account created for ${data.user.full_name}! Redirecting...`, 'success');
           window.location.href = 'index.html';

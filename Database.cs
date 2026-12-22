@@ -226,6 +226,23 @@ public class Database
             insertCmd.Parameters.AddWithValue("@passwordHash", passwordHash);
 
             long userId = Convert.ToInt64(insertCmd.ExecuteScalar());
+
+            // Initialize a clean, empty workspace for every newly created account
+            using var initDataCmd = conn.CreateCommand();
+            initDataCmd.CommandText = """
+                INSERT INTO user_hub_data (user_id, tasks_json, lectures_json, exams_json, timer_json, updated_at)
+                VALUES (@userId, @tasksJson, @lecturesJson, @examsJson, @timerJson, CURRENT_TIMESTAMP);
+                """;
+            initDataCmd.Parameters.AddWithValue("@userId", userId);
+            initDataCmd.Parameters.AddWithValue("@tasksJson", "[]");
+            initDataCmd.Parameters.AddWithValue("@lecturesJson", "[]");
+            initDataCmd.Parameters.AddWithValue("@examsJson", "[]");
+            initDataCmd.Parameters.AddWithValue(
+                "@timerJson",
+                "{\"focusMinutes\":25,\"shortBreakMinutes\":5,\"longBreakMinutes\":15,\"completedSessions\":0,\"totalFocusedMinutes\":0}"
+            );
+            initDataCmd.ExecuteNonQuery();
+
             return new UserDto(userId, cleanUsername, cleanFullName, cleanEmail);
         }
         catch (SqliteException ex) when (ex.SqliteErrorCode == 19)
